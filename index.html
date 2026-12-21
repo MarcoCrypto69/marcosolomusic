@@ -1507,9 +1507,63 @@
     #shows .shows-cal-day.has-show.active::before { background: rgba(240,166,64,0.25); border: 1px solid #f0a640; }
     #shows .shows-cal-day.today .show-dot { background: #f0a640; }
     #shows .shows-cal-day { isolation: isolate; }
-    /* Transitions douces entre les sections (petits écrans : fond uni sous les sections) */
-    @media (max-width: 1199px) {
-      html body #services, html body #videos { background: linear-gradient(to bottom, transparent, var(--dark) 140px) !important; }
+
+    /* === SERVICES + VIDÉOS : style maquette === */
+    html body .mq-section {
+      max-width: none; margin: 0; padding: 56px 24px;
+      background: linear-gradient(to bottom, transparent, #07080c 120px, #07080c calc(100% - 120px), transparent) !important;
+    }
+    html body #services.mq-section { background:
+        radial-gradient(ellipse 35% 50% at 0% 40%, rgba(40,70,200,0.22), transparent 70%),
+        radial-gradient(ellipse 35% 40% at 100% 40%, rgba(230,120,30,0.16), transparent 70%),
+        linear-gradient(to bottom, transparent, #07080c 120px, #07080c calc(100% - 120px), transparent) !important; }
+    html body #videos.mq-section { background:
+        radial-gradient(ellipse 35% 50% at 0% 50%, rgba(230,100,30,0.16), transparent 70%),
+        radial-gradient(ellipse 35% 50% at 100% 50%, rgba(40,70,200,0.22), transparent 70%),
+        linear-gradient(to bottom, transparent, #07080c 120px, #07080c calc(100% - 120px), transparent) !important; }
+    .mq-wrap { max-width: 1300px; margin: 0 auto; }
+    .mq-title {
+      font-family: 'Oswald', 'IBM Plex Sans', sans-serif; font-weight: 700; text-transform: uppercase;
+      font-size: clamp(2.4rem, 5vw, 4rem); line-height: 1; color: #f4ead6; margin: 0 0 0 24px;
+    }
+    .mq-bar { width: 88px; height: 5px; background: var(--gold); margin: 14px 0 28px 24px; }
+    .mq-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .mq-card {
+      background: #0b0c10; border: 1px solid rgba(255,255,255,0.14); border-radius: 8px; overflow: hidden;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    }
+    .mq-card:hover { transform: translateY(-3px); border-color: rgba(227,32,45,0.6); box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+    .mq-card img { display: block; width: 100%; aspect-ratio: 2 / 1; object-fit: cover; }
+    .mq-card-body { padding: 18px 28px 26px; }
+    .mq-card h3 {
+      font-family: 'Oswald', 'IBM Plex Sans', sans-serif; font-weight: 700; text-transform: uppercase;
+      font-size: clamp(1.4rem, 2.4vw, 2rem); line-height: 1.1; color: #f4ead6; margin: 0 0 10px;
+    }
+    .mq-card p { color: #f4ead6; font-size: 1.08rem; line-height: 1.4; margin: 0; }
+    .mq-video {
+      display: block; padding: 0; cursor: pointer; background: #0b0c10;
+      border: 1px solid rgba(255,255,255,0.14); border-radius: 8px; overflow: hidden;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    }
+    .mq-video img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; transition: filter 0.2s; }
+    .mq-video:hover { transform: translateY(-3px); border-color: rgba(227,32,45,0.6); box-shadow: 0 0 26px rgba(227,32,45,0.35); }
+    .mq-video:hover img { filter: brightness(1.12); }
+    .mq-video:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+    .mq-lightbox {
+      position: fixed; inset: 0; z-index: 9999; display: none; align-items: center; justify-content: center;
+      background: rgba(0,0,0,0.88); padding: 24px;
+    }
+    .mq-lightbox.open { display: flex; }
+    .mq-lightbox-frame { height: min(86vh, 800px); aspect-ratio: 9 / 16; max-width: 92vw; }
+    .mq-lightbox-frame iframe { width: 100%; height: 100%; border: 0; border-radius: 12px; }
+    .mq-lightbox-close {
+      position: absolute; top: 16px; right: 20px; background: none; border: none; color: #fff;
+      font-size: 2.6rem; line-height: 1; cursor: pointer;
+    }
+    @media (max-width: 860px) {
+      .mq-grid { grid-template-columns: 1fr; gap: 16px; }
+      .mq-title, .mq-bar { margin-left: 0; }
+      .mq-card-body { padding: 16px 20px 22px; }
     }
 
     /* === À PROPOS : style maquette === */
@@ -1519,7 +1573,7 @@
       padding: 0 max(24px, calc((100vw - 1300px) / 2)) 0 0;
       background:
         radial-gradient(ellipse 40% 42% at 14% 45%, rgba(40,80,220,0.35), transparent 70%),
-        radial-gradient(ellipse 70% 35% at 50% 100%, rgba(230,120,30,0.22), transparent 70%),
+        radial-gradient(ellipse 70% 30% at 50% 82%, rgba(230,120,30,0.2), transparent 70%),
         linear-gradient(to bottom, transparent, #07080c 140px, #07080c calc(100% - 160px), transparent) !important;
     }
     .about-photo {
@@ -1668,71 +1722,73 @@
   </section>
 
   <!-- SERVICES -->
-  <section id="services" style="background: var(--dark, #111); max-width: 100%; padding: 80px 24px;">
-    <div style="max-width: 1100px; margin: 0 auto;">
-      <p class="section-label">Ce que j'offre</p>
-      <h2 class="section-title">Services</h2>
-      <div class="divider"></div>
-      <div class="services-grid">
-        <div class="service-card">
-          <div class="service-icon">🎸</div>
-          <h3>Bars & Restaurants</h3>
-          <p>Sets de 2 à 4 heures, ambiance garantie. Répertoire adapté à votre clientèle — de la classique québécoise aux hits anglos.</p>
-        </div>
-        <div class="service-card">
-          <div class="service-icon">🎉</div>
-          <h3>Événements privés</h3>
-          <p>Mariages, anniversaires, fêtes de famille. Jervais s'adapte à votre thème et à vos demandes spéciales.</p>
-        </div>
-        <div class="service-card">
-          <div class="service-icon">🏢</div>
-          <h3>Corporatif & Festivals</h3>
-          <p>Party de bureau, lancement de produit, festival municipal. Professionnel, ponctuel, équipement pro inclus.</p>
-        </div>
+  <section id="services" class="mq-section">
+    <div class="mq-wrap">
+      <h2 class="mq-title">Services</h2>
+      <div class="mq-bar"></div>
+      <div class="mq-grid">
+        <article class="mq-card">
+          <img src="img/service-1.webp" alt="Bar chaleureux avec micro et guitare acoustique" width="423" height="210" loading="lazy">
+          <div class="mq-card-body">
+            <h3>Bars et restaurants</h3>
+            <p>Sets de 2 à 4 heures, du classique québécois aux hits anglos.</p>
+          </div>
+        </article>
+        <article class="mq-card">
+          <img src="img/service-2.webp" alt="Salle de réception éclairée pour un mariage" width="410" height="210" loading="lazy">
+          <div class="mq-card-body">
+            <h3>Événements privés</h3>
+            <p>Mariages, anniversaires et fêtes de famille. Place aux demandes spéciales.</p>
+          </div>
+        </article>
+        <article class="mq-card">
+          <img src="img/service-3.webp" alt="Scène de festival extérieur avec éclairage bleu" width="421" height="210" loading="lazy">
+          <div class="mq-card-body">
+            <h3>Corporatif et festivals</h3>
+            <p>Partys de bureau, lancements et festivals. Équipement pro inclus.</p>
+          </div>
+        </article>
       </div>
     </div>
   </section>
 
   <!-- VIDÉOS -->
-  <section id="videos" style="background: var(--dark, #111); max-width: 100%; padding: 80px 24px;">
-    <div style="max-width: 1100px; margin: 0 auto;">
-      <p class="section-label">En action</p>
-      <h2 class="section-title">Vidéos</h2>
-      <div class="divider"></div>
-      <div style="display: flex; gap: 24px; justify-content: center; flex-wrap: wrap;">
-        <div style="border-radius: 12px; overflow: hidden; border: 1px solid rgba(227, 32, 45,0.2);">
-          <iframe width="315" height="560"
-            src="https://www.youtube.com/embed/JN9J6y7_eac"
-            title="Jervais"
-            frameborder="0"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            referrerpolicy="strict-origin-when-cross-origin"
-            allowfullscreen>
-          </iframe>
-        </div>
-        <div style="border-radius: 12px; overflow: hidden; border: 1px solid rgba(227, 32, 45,0.2);">
-          <iframe width="315" height="560"
-            src="https://www.youtube.com/embed/LjbUk-zo_-U"
-            title="Jervais"
-            frameborder="0"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            referrerpolicy="strict-origin-when-cross-origin"
-            allowfullscreen>
-          </iframe>
-        </div>
-        <div style="border-radius: 12px; overflow: hidden; border: 1px solid rgba(227, 32, 45,0.2);">
-          <iframe width="315" height="560"
-            src="https://www.youtube.com/embed/A2Z3JWmsZkA"
-            title="Jervais"
-            frameborder="0"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            referrerpolicy="strict-origin-when-cross-origin"
-            allowfullscreen>
-          </iframe>
-        </div>
+  <section id="videos" class="mq-section">
+    <div class="mq-wrap">
+      <h2 class="mq-title">Vidéos</h2>
+      <div class="mq-bar"></div>
+      <div class="mq-grid">
+        <button type="button" class="mq-video" data-yt="JN9J6y7_eac" aria-label="Lire la vidéo 1 de Jervais">
+          <img src="img/video-1.webp" alt="" width="423" height="264" loading="lazy">
+        </button>
+        <button type="button" class="mq-video" data-yt="LjbUk-zo_-U" aria-label="Lire la vidéo 2 de Jervais">
+          <img src="img/video-2.webp" alt="" width="410" height="264" loading="lazy">
+        </button>
+        <button type="button" class="mq-video" data-yt="A2Z3JWmsZkA" aria-label="Lire la vidéo 3 de Jervais">
+          <img src="img/video-3.webp" alt="" width="421" height="264" loading="lazy">
+        </button>
       </div>
     </div>
   </section>
+  <div class="mq-lightbox" id="videoLightbox" role="dialog" aria-modal="true" aria-label="Vidéo de Jervais">
+    <button type="button" class="mq-lightbox-close" aria-label="Fermer">×</button>
+    <div class="mq-lightbox-frame"></div>
+  </div>
+  <script>
+    (function () {
+      var box = document.getElementById('videoLightbox');
+      var frame = box.querySelector('.mq-lightbox-frame');
+      function close() { box.classList.remove('open'); frame.innerHTML = ''; document.body.style.overflow = ''; }
+      document.querySelectorAll('.mq-video').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          frame.innerHTML = '<iframe src="https://www.youtube.com/embed/' + btn.dataset.yt + '?autoplay=1&rel=0" title="Jervais" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
+          box.classList.add('open'); document.body.style.overflow = 'hidden';
+        });
+      });
+      box.addEventListener('click', function (e) { if (e.target === box || e.target.classList.contains('mq-lightbox-close')) close(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && box.classList.contains('open')) close(); });
+    })();
+  </script>
 
   <!-- SETLIST OVERLAY -->
   <div class="setlist-overlay" id="setlistOverlay" onclick="closeSetlist()"></div>
