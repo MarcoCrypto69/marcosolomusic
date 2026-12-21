@@ -1437,6 +1437,78 @@
     .shows-cal-day.has-show { border-color: var(--gold); box-shadow: 0 0 16px rgba(227,32,45,0.45), inset 0 0 12px rgba(227,32,45,0.15); }
     .stat-box, .service-card { backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
 
+    /* === PROCHAINS SHOWS : calendrier style maquette === */
+    html body #shows {
+      background:
+        radial-gradient(ellipse 60% 55% at 75% 30%, rgba(70,50,200,0.28), transparent 70%),
+        radial-gradient(ellipse 45% 40% at 5% 95%, rgba(230,120,30,0.22), transparent 70%),
+        #07080c !important;
+    }
+    #shows .section-label, #shows .divider { display: none; }
+    #shows .section-title {
+      font-family: 'Oswald', 'IBM Plex Sans', sans-serif; font-weight: 700; text-transform: uppercase;
+      font-size: clamp(2.4rem, 5.5vw, 4rem); letter-spacing: 0; color: #f4ead6; line-height: 1;
+    }
+    #shows .shows-title-row { margin-bottom: 32px; }
+    .shows-special-btn {
+      display: inline-flex; align-items: center; gap: 10px; padding: 10px 22px;
+      border: 2px solid var(--gold); border-radius: 6px; color: #f4ead6; text-decoration: none;
+      font-family: 'Oswald', 'IBM Plex Sans', sans-serif; font-weight: 600; font-size: 1.15rem;
+      transition: background 0.2s, box-shadow 0.2s;
+    }
+    .shows-special-btn:hover { background: rgba(227,32,45,0.15); box-shadow: 0 0 22px rgba(227,32,45,0.45); }
+    .shows-cal-card {
+      position: relative; padding: 28px clamp(14px, 4vw, 40px) 24px;
+      background: linear-gradient(160deg, rgba(30,32,48,0.72), rgba(12,13,18,0.82));
+      border: 1px solid rgba(255,255,255,0.1); border-radius: 14px;
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.45);
+    }
+    #shows .shows-cal-header { margin-bottom: 18px; padding-bottom: 18px; border-bottom: 1px solid rgba(255,255,255,0.12); }
+    #shows #showsMonthLabel {
+      font-family: 'Oswald', 'IBM Plex Sans', sans-serif !important; font-weight: 600 !important;
+      font-size: clamp(1.7rem, 4vw, 2.6rem) !important; color: #f4ead6 !important;
+    }
+    #shows .shows-cal-nav, #shows .shows-cal-nav:hover {
+      background: none; border: none; box-shadow: none; width: 48px; height: 48px;
+      color: #f0a640; font-size: 2.4rem; line-height: 1; font-family: system-ui, sans-serif; border-radius: 8px;
+    }
+    #shows .shows-cal-nav:hover { background: rgba(240,166,64,0.1); }
+    #shows .shows-cal-dow-row { gap: 0; margin: 0; border-bottom: 1px solid rgba(255,255,255,0.12); }
+    #shows .shows-cal-dow {
+      font-family: 'Oswald', 'IBM Plex Sans', sans-serif; font-weight: 600; font-size: clamp(0.85rem, 2vw, 1.15rem);
+      color: #f4ead6; letter-spacing: 0.02em; padding: 10px 0 14px;
+    }
+    #shows .shows-cal-grid { gap: 0; }
+    #shows .shows-cal-day, #shows .shows-cal-day:not(.empty) {
+      aspect-ratio: auto; height: clamp(58px, 9vw, 96px); border-radius: 0;
+      background: none; border: none; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      font-family: 'Oswald', 'IBM Plex Sans', sans-serif; font-weight: 600; font-size: clamp(1.15rem, 3vw, 1.9rem);
+      color: #f4ead6; overflow: visible;
+    }
+    #shows .shows-cal-grid > .shows-cal-day:nth-last-child(-n+7) { border-bottom: none; }
+    #shows .shows-cal-day.empty::after { content: ''; width: 4px; height: 4px; border-radius: 50%; background: rgba(255,255,255,0.3); }
+    #shows .shows-cal-day.past { color: rgba(244,234,214,0.55); }
+    #shows .shows-cal-day .show-dot {
+      position: absolute; left: 50%; top: calc(50% + 0.72em); transform: translateX(-50%); bottom: auto;
+      width: clamp(7px, 1.2vw, 11px); height: clamp(7px, 1.2vw, 11px);
+      background: #f0a640; box-shadow: 0 0 8px rgba(240,166,64,0.6);
+    }
+    #shows .shows-cal-day.has-show { cursor: pointer; }
+    #shows .shows-cal-day.has-show:hover { transform: none; }
+    #shows .shows-cal-day.has-show:hover::before,
+    #shows .shows-cal-day.today::before,
+    #shows .shows-cal-day.has-show.active::before {
+      content: ''; position: absolute; inset: 6px 14%; border-radius: 10px; z-index: -1;
+    }
+    #shows .shows-cal-day.has-show:hover::before { background: rgba(255,255,255,0.06); }
+    #shows .shows-cal-day.today, #shows .shows-cal-day.has-show.active { color: #fff; }
+    #shows .shows-cal-day.today::before { background: #c8101c; box-shadow: 0 0 18px rgba(227,32,45,0.55); }
+    #shows .shows-cal-day.has-show.active::before { background: rgba(240,166,64,0.25); border: 1px solid #f0a640; }
+    #shows .shows-cal-day.today .show-dot { background: #f0a640; }
+    #shows .shows-cal-day { isolation: isolate; }
+
   </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
 </head>
@@ -1506,14 +1578,14 @@
       <p class="section-label">Calendrier</p>
       <div class="shows-title-row">
         <h2 class="section-title">Prochains Shows</h2>
-        <a href="https://stageunity.com/jervais" target="_blank" rel="noopener" class="stageunity-pill">⭐ Demandes spéciales &amp; prochains shows <span aria-hidden="true">→</span></a>
+        <a href="https://stageunity.com/jervais" target="_blank" rel="noopener" class="shows-special-btn" title="Demandes spéciales et prochains shows (StageUnity)">Demandes spéciales <span aria-hidden="true">→</span></a>
       </div>
       <div class="divider"></div>
-      <div style="position:relative;">
+      <div class="shows-cal-card">
         <div class="shows-cal-header">
-          <button class="shows-cal-nav" id="prevShowsBtn" onclick="prevShowsMonth()">&#8249;</button>
+          <button class="shows-cal-nav" id="prevShowsBtn" onclick="prevShowsMonth()" aria-label="Mois précédent">&#8592;</button>
           <span id="showsMonthLabel" style="font-size:1.3rem;font-weight:800;color:var(--white);text-transform:capitalize;"></span>
-          <button class="shows-cal-nav" onclick="nextShowsMonth()">&#8250;</button>
+          <button class="shows-cal-nav" onclick="nextShowsMonth()" aria-label="Mois suivant">&#8594;</button>
         </div>
         <div class="shows-cal-dow-row">
           <div class="shows-cal-dow">Dim</div><div class="shows-cal-dow">Lun</div><div class="shows-cal-dow">Mar</div>
@@ -1864,6 +1936,9 @@
           ${d}${ev ? '<span class="show-dot"></span>' : ''}
         </div>`;
       }
+      // Compléter la dernière semaine pour garder la grille et les lignes alignées
+      const trailing = (7 - (firstDay + daysInMonth) % 7) % 7;
+      html += Array(trailing).fill('<div class="shows-cal-day empty"></div>').join('');
       grid.innerHTML = html;
     }
 
