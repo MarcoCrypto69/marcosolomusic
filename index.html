@@ -1393,14 +1393,14 @@
     #hero {
       position: relative; overflow: hidden; text-align: left; max-width: none; margin: 0;
       display: flex; align-items: center;
-      min-height: min(78vh, 720px);
+      min-height: min(82vh, 760px);
       padding: 90px max(24px, calc((100vw - 1200px) / 2)) 48px;
       background: #07080a !important;
       border-bottom: 1px solid rgba(255,255,255,0.08);
     }
     .hero-photo {
-      position: absolute; top: 0; right: 0; bottom: 0; width: 60%; height: 100%;
-      object-fit: cover; object-position: 50% 20%;
+      position: absolute; top: 0; right: 0; bottom: 0; height: 100%; width: auto; aspect-ratio: 1216 / 1262;
+      object-fit: cover;
       -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 38%), linear-gradient(to top, transparent 0%, #000 18%);
       -webkit-mask-composite: source-in;
               mask-image: linear-gradient(to right, transparent 0%, #000 38%), linear-gradient(to top, transparent 0%, #000 18%);
@@ -1418,8 +1418,7 @@
     @media (max-width: 860px) {
       #hero { flex-direction: column; text-align: center; min-height: 0; padding: 64px 20px 40px; }
       .hero-photo {
-        position: relative; width: calc(100% + 40px); max-width: none; margin: 0 -20px; height: 62vh; max-height: 520px;
-        object-position: 50% 15%;
+        position: relative; width: calc(100% + 40px); max-width: none; margin: 0 -20px; height: auto; aspect-ratio: auto;
         -webkit-mask-image: linear-gradient(to top, transparent 0%, #000 35%); -webkit-mask-composite: source-over;
                 mask-image: linear-gradient(to top, transparent 0%, #000 35%); mask-composite: add;
       }
