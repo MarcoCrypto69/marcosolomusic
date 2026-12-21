@@ -1507,6 +1507,12 @@
     #shows .shows-cal-day.has-show.active::before { background: rgba(240,166,64,0.25); border: 1px solid #f0a640; }
     #shows .shows-cal-day.today .show-dot { background: #f0a640; }
     #shows .shows-cal-day { isolation: isolate; }
+    #shows .shows-cal-day.has-show::before {
+      content: ''; position: absolute; inset: 6px 14%; border-radius: 10px; z-index: -1;
+      border: 1px solid rgba(240,166,64,0.55); background: rgba(240,166,64,0.06);
+    }
+    #shows .shows-cal-day.has-show:hover::before { border-color: #f0a640; background: rgba(240,166,64,0.12); }
+    #shows .shows-cal-day.today.has-show::before { border-color: #f0a640; }
 
 
 
