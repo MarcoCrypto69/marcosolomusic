@@ -1509,6 +1509,54 @@
     #shows .shows-cal-day.today .show-dot { background: #f0a640; }
     #shows .shows-cal-day { isolation: isolate; }
 
+    /* === À PROPOS : style maquette === */
+    html body #about {
+      position: relative; overflow: hidden; max-width: none; margin: 0;
+      display: grid; grid-template-columns: minmax(0, 46%) minmax(0, 1fr); align-items: center; gap: 0 56px;
+      padding: 0 max(24px, calc((100vw - 1300px) / 2)) 0 0;
+      background:
+        radial-gradient(ellipse 40% 60% at 12% 25%, rgba(40,80,220,0.35), transparent 70%),
+        radial-gradient(ellipse 70% 35% at 50% 105%, rgba(230,120,30,0.30), transparent 70%),
+        #07080c !important;
+    }
+    .about-photo {
+      width: 100%; height: 100%; min-height: 560px; max-height: 860px; object-fit: cover; object-position: 50% 15%; display: block;
+      -webkit-mask-image: linear-gradient(to right, #000 75%, transparent 100%), linear-gradient(to top, transparent 0%, #000 14%);
+      -webkit-mask-composite: source-in;
+              mask-image: linear-gradient(to right, #000 75%, transparent 100%), linear-gradient(to top, transparent 0%, #000 14%);
+              mask-composite: intersect;
+    }
+    #about .about-text { padding: 64px 0; }
+    .about-kicker { font-size: 0.95rem; letter-spacing: 0.3em; text-transform: uppercase; color: #f4ead6 !important; margin: 0 0 14px !important; }
+    .about-title {
+      font-family: 'Oswald', 'IBM Plex Sans', sans-serif; font-weight: 700; text-transform: uppercase;
+      font-size: clamp(2.4rem, 5vw, 4.6rem); line-height: 1; color: #f4ead6; margin: 0;
+    }
+    .about-title span { font-size: 0.8em; }
+    .about-bar { width: 88px; height: 5px; background: var(--gold); margin: 22px 0 24px; }
+    #about .about-text p:not(.about-kicker) { color: #f4ead6; font-size: 1.12rem; line-height: 1.5; margin-bottom: 14px; }
+    #about .about-stats { gap: 0; margin-top: 34px; max-width: 620px; }
+    #about .stat-box, #about .stat-box:hover {
+      background: none; border: none; border-radius: 0; box-shadow: none; text-align: left;
+      backdrop-filter: none; -webkit-backdrop-filter: none; padding: 18px 24px 22px 40px;
+    }
+    #about .stat-box:nth-child(odd) { border-right: 1px solid rgba(244,234,214,0.3); }
+    #about .stat-box:nth-child(-n+2) { border-bottom: 1px solid rgba(244,234,214,0.3); }
+    #about .stat-num {
+      font-family: 'Oswald', 'IBM Plex Sans', sans-serif; font-weight: 700; font-size: clamp(2.4rem, 4.5vw, 3.8rem);
+      color: #f0a640; line-height: 1;
+    }
+    #about .stat-label { color: #f4ead6; font-size: 1.05rem; margin-top: 6px; }
+    @media (max-width: 860px) {
+      html body #about { grid-template-columns: 1fr; padding: 0 20px 24px; }
+      .about-photo { min-height: 0; max-height: 520px; height: auto; aspect-ratio: 730 / 940; margin: 0 -20px; width: calc(100% + 40px);
+        -webkit-mask-image: linear-gradient(to top, transparent 0%, #000 22%); -webkit-mask-composite: source-over;
+                mask-image: linear-gradient(to top, transparent 0%, #000 22%); mask-composite: add; }
+      #about .about-text { padding: 0 0 24px; margin-top: -40px; position: relative; }
+      #about .stat-box { padding: 16px 12px 18px 16px; }
+      #about .stat-label { font-size: 0.92rem; }
+    }
+
   </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
 </head>
@@ -1600,34 +1648,18 @@
 
   <!-- À PROPOS -->
   <section id="about">
-    <div class="about-grid">
-      <div class="about-image">
-        <img src="/campings/marco-show-guitare.jpg" alt="Jervais sur scène avec sa guitare électrique" loading="lazy">
-      </div>
-      <div class="about-text">
-        <p class="section-label">À propos</p>
-        <h2 class="section-title">One Man Band depuis plus de 20 ans</h2>
-        <div class="divider"></div>
-        <p>Jervais, c'est une machine à music à lui tout seul. Guitariste, chanteur et animateur de talent, il offre un répertoire de plus de 2 000 chansons couvrant tous les styles et toutes les générations.</p>
-        <p>Du party de bureau au festival en plein air, Jervais s'adapte à votre ambiance et garantit une soirée mémorable.</p>
-        <div class="about-stats">
-          <div class="stat-box">
-            <div class="stat-num">2K+</div>
-            <div class="stat-label">Chansons au répertoire</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-num">4</div>
-            <div class="stat-label">Albums originaux</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-num">20+</div>
-            <div class="stat-label">Ans de scène</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-num">100%</div>
-            <div class="stat-label">Live — pas de back-track</div>
-          </div>
-        </div>
+    <img src="jervais-apropos.webp" alt="Jervais sur scène avec sa guitare électrique" class="about-photo" width="730" height="940" loading="lazy">
+    <div class="about-text">
+      <p class="about-kicker">À propos</p>
+      <h2 class="about-title">One Man Band<br><span>depuis plus de 20 ans</span></h2>
+      <div class="about-bar"></div>
+      <p>Guitare, chant et animation. Jervais fait vivre plus de 2 000 chansons sur scène, tous styles et toutes générations confondus.</p>
+      <p>Du party de bureau au festival en plein air, il s'adapte à votre ambiance.</p>
+      <div class="about-stats">
+        <div class="stat-box"><div class="stat-num">2 000+</div><div class="stat-label">Chansons au répertoire</div></div>
+        <div class="stat-box"><div class="stat-num">4</div><div class="stat-label">Albums originaux</div></div>
+        <div class="stat-box"><div class="stat-num">20+</div><div class="stat-label">Ans de scène</div></div>
+        <div class="stat-box"><div class="stat-num">100 %</div><div class="stat-label">Live, sans back-track</div></div>
       </div>
     </div>
   </section>
