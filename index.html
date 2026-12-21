@@ -1508,6 +1508,58 @@
     #shows .shows-cal-day.today .show-dot { background: #f0a640; }
     #shows .shows-cal-day { isolation: isolate; }
 
+
+    /* === RÉSERVEZ + PIED DE PAGE : style maquette === */
+    html body #contact.mq-booking {
+      position: relative; isolation: isolate; text-align: center; padding: clamp(120px, 18vw, 230px) 20px clamp(150px, 20vw, 250px);
+      background: linear-gradient(to bottom, transparent, #050608 200px) !important;
+    }
+    #contact.mq-booking::before {
+      content: ''; position: absolute; inset: 0; z-index: -1;
+      background: url('/img/booking-scene.webp') center bottom / cover no-repeat;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 240px, #000 calc(100% - 50px), transparent 100%);
+              mask-image: linear-gradient(to bottom, transparent 0, #000 240px, #000 calc(100% - 50px), transparent 100%);
+    }
+    .mq-booking-title {
+      font-family: 'Oswald', 'IBM Plex Sans', sans-serif; font-weight: 700; text-transform: uppercase;
+      font-size: clamp(2.8rem, 8vw, 6.2rem); line-height: 1; color: #f4ead6; margin: 0; text-shadow: 0 4px 30px rgba(0,0,0,0.7);
+    }
+    .mq-bar.mq-bar-center { margin: 22px auto 30px; width: 150px; height: 7px; border-radius: 4px; }
+    .mq-booking-text { color: #f4ead6; font-size: clamp(1.05rem, 2.2vw, 1.6rem); margin: 0 auto 30px; max-width: 900px; text-shadow: 0 2px 14px rgba(0,0,0,0.8); }
+    .mq-booking-btn {
+      display: inline-block; padding: 18px 44px; border-radius: 4px; line-height: 1.25;
+      background: #c8101c; color: #fff; text-decoration: none; max-width: calc(100% - 16px);
+      font-family: 'Oswald', 'IBM Plex Sans', sans-serif; font-weight: 600; font-size: clamp(1.25rem, 2.8vw, 2rem);
+      box-shadow: 0 0 30px rgba(227,32,45,0.45); transition: background 0.2s, box-shadow 0.2s, transform 0.2s;
+    }
+    .mq-booking-btn:hover { background: var(--gold); box-shadow: 0 0 44px rgba(227,32,45,0.7); transform: translateY(-2px); }
+    @media (max-width: 480px) { .mq-booking-btn { padding: 16px 22px; } }
+    .mq-booking-note { color: #f4ead6; font-style: italic; font-size: clamp(1rem, 1.8vw, 1.3rem); margin-top: 22px; }
+    html body footer.mq-footer {
+      display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 20px 44px;
+      background: #050608 !important; border-top: 1px solid rgba(244,234,214,0.18); padding: 28px 24px; text-align: left;
+    }
+    .mq-footer-brand { display: flex; align-items: center; gap: 22px; }
+    footer.mq-footer img.mq-footer-logo { height: 54px; width: auto; margin: 0; opacity: 1; }
+    .mq-footer-omb {
+      font-family: 'Oswald', 'IBM Plex Sans', sans-serif; font-weight: 600; text-transform: uppercase; font-size: 1.5rem;
+      color: #f4ead6; padding-bottom: 6px; border-bottom: 4px solid var(--gold); line-height: 1.1;
+    }
+    .mq-footer-sep { width: 1px; height: 54px; background: rgba(244,234,214,0.3); }
+    footer.mq-footer img.mq-footer-icon { height: 82px; width: 82px; margin: 0; opacity: 1; }
+    footer.mq-footer .social-links { margin: 0; gap: 22px; }
+    footer.mq-footer .social-links a { border: none; background: none; width: auto; height: auto; }
+    footer.mq-footer .social-links a svg { width: 40px; height: 40px; fill: #f4ead6; }
+    footer.mq-footer .social-links a:hover svg { fill: var(--gold); }
+    .mq-footer-legal { text-align: center; }
+    .mq-footer-legal p { color: #f4ead6; font-size: 1.05rem; margin: 0; }
+    .mq-footer-legal .footer-badge { font-style: italic; font-size: 0.92rem; margin-top: 6px; }
+    .mq-footer-legal .footer-badge a { color: #f4ead6; }
+    @media (max-width: 860px) {
+      html body footer.mq-footer { flex-direction: column; gap: 20px; }
+      .mq-footer-sep { display: none; }
+    }
+
     /* === SERVICES + VIDÉOS : style maquette === */
     html body .mq-section {
       max-width: none; margin: 0; padding: 56px 24px;
@@ -1839,16 +1891,23 @@
   <!-- FLOATING BUTTON -->
 
   <!-- BOOKING -->
-  <div id="contact" style="background:var(--dark,#111);padding:80px 20px;text-align:center;">
-    <p class="section-label">Booking</p>
-    <h2 style="font-size:clamp(1.8rem,4vw,2.8rem);font-weight:900;margin-bottom:16px;">Réservez Jervais</h2>
-    <p style="color:var(--gray,#999);font-size:1rem;margin-bottom:36px;max-width:500px;margin-left:auto;margin-right:auto;">Vérifiez les disponibilités et envoyez votre demande en ligne — réponse sous 24h.</p>
-    <a href="booking.html" class="btn-primary" style="font-size:1.1rem;padding:16px 48px;display:inline-block;max-width:calc(100% - 32px);box-sizing:border-box;white-space:normal;">Vérifier les dates &amp; réserver →</a>
+  <div id="contact" class="mq-booking">
+    <h2 class="mq-booking-title">Réservez Jervais</h2>
+    <div class="mq-bar mq-bar-center"></div>
+    <p class="mq-booking-text">Vérifiez les disponibilités et envoyez votre demande en ligne.</p>
+    <a href="booking.html" class="mq-booking-btn">Vérifier les dates et réserver <span aria-hidden="true">→</span></a>
+    <p class="mq-booking-note">Réponse sous 24 h</p>
   </div>
 
   <!-- FOOTER -->
-  <footer>
-    <img src="logo-vintage-800.webp" alt="Jervais One Man Band" class="footer-logo" loading="lazy">
+  <footer class="mq-footer">
+    <div class="mq-footer-brand">
+      <img src="logo.png" alt="Jervais" class="mq-footer-logo" width="706" height="354" loading="lazy">
+      <span class="mq-footer-omb">One Man Band</span>
+    </div>
+    <span class="mq-footer-sep" aria-hidden="true"></span>
+    <img src="img/guitares-rond.png" alt="" class="mq-footer-icon" width="176" height="176" loading="lazy">
+    <span class="mq-footer-sep" aria-hidden="true"></span>
     <div class="social-links">
       <a href="https://www.facebook.com/marcosolomusic" target="_blank" rel="noopener" title="Facebook">
         <svg viewBox="0 0 24 24"><path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.97h-1.513c-1.491 0-1.956.93-1.956 1.886v2.267h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/></svg>
@@ -1860,8 +1919,11 @@
         <svg viewBox="0 0 24 24"><path d="M23.495 6.205a3.007 3.007 0 0 0-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 0 0 .527 6.205a31.247 31.247 0 0 0-.522 5.805 31.247 31.247 0 0 0 .522 5.783 3.007 3.007 0 0 0 2.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 0 0 2.088-2.088 31.247 31.247 0 0 0 .5-5.783 31.247 31.247 0 0 0-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg>
       </a>
     </div>
-    <p>&copy; 2026 Jervais — Tous droits réservés</p>
-    <p class="footer-badge">Site par <a href="https://kodai.ca" target="_blank">KodAI</a></p>
+    <span class="mq-footer-sep" aria-hidden="true"></span>
+    <div class="mq-footer-legal">
+      <p>&copy; 2026 Jervais · Tous droits réservés</p>
+      <p class="footer-badge">Site par <a href="https://kodai.ca" target="_blank" rel="noopener">KodAI</a></p>
+    </div>
   </footer>
 
   <script>
