@@ -1509,6 +1509,47 @@
     #shows .shows-cal-day { isolation: isolate; }
 
 
+
+    /* === STAGEUNITY : gros bloc promo === */
+    html body #stageunity.su-band {
+      position: relative; max-width: none; margin: 0; padding: 90px 24px;
+      background:
+        radial-gradient(ellipse 45% 55% at 25% 50%, rgba(168,85,247,0.30), transparent 70%),
+        radial-gradient(ellipse 40% 50% at 85% 50%, rgba(227,32,45,0.14), transparent 70%),
+        linear-gradient(to bottom, transparent, #07080c 120px, #07080c calc(100% - 120px), transparent) !important;
+    }
+    .su-inner {
+      max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: 56px; align-items: center; padding: 48px clamp(20px, 4vw, 56px);
+      border: 1px solid rgba(168,85,247,0.35); border-radius: 18px;
+      background: linear-gradient(150deg, rgba(40,22,70,0.55), rgba(10,10,16,0.75));
+      box-shadow: 0 0 60px rgba(168,85,247,0.18), inset 0 0 40px rgba(168,85,247,0.08);
+    }
+    .su-logo-link { display: block; text-align: center; }
+    .su-logo { width: min(420px, 100%); height: auto; filter: drop-shadow(0 0 28px rgba(168,85,247,0.55)); transition: transform 0.25s; }
+    .su-logo-link:hover .su-logo { transform: scale(1.03); }
+    .su-kicker { color: #c084fc !important; letter-spacing: 0.22em; text-transform: uppercase; font-size: 0.9rem; font-weight: 600; margin: 0 0 10px !important; }
+    .su-title {
+      font-family: 'Oswald', 'IBM Plex Sans', sans-serif; font-weight: 700; text-transform: uppercase;
+      font-size: clamp(2.2rem, 4.6vw, 3.8rem); line-height: 1.02; color: #f4ead6; margin: 0 0 18px;
+    }
+    .su-desc { color: #f4ead6; font-size: 1.15rem; line-height: 1.55; margin: 0 0 26px; }
+    .su-btn {
+      display: inline-block; padding: 16px 32px; border-radius: 8px; text-decoration: none; color: #fff;
+      font-family: 'Oswald', 'IBM Plex Sans', sans-serif; font-weight: 600; font-size: clamp(1.15rem, 2.2vw, 1.5rem);
+      background: linear-gradient(135deg, #a855f7, #7c3aed); box-shadow: 0 0 30px rgba(168,85,247,0.5);
+      transition: transform 0.2s, box-shadow 0.2s; max-width: 100%;
+    }
+    .su-btn:hover { transform: translateY(-2px); box-shadow: 0 0 44px rgba(168,85,247,0.75); }
+    .su-musicians { color: rgba(244,234,214,0.75); font-size: 0.98rem; margin: 26px 0 0; padding-top: 18px; border-top: 1px solid rgba(244,234,214,0.15); }
+    .su-musicians a { color: #c084fc; font-weight: 600; text-decoration: none; white-space: nowrap; }
+    .su-musicians a:hover { text-decoration: underline; }
+    @media (max-width: 860px) {
+      html body #stageunity.su-band { padding: 60px 16px; }
+      .su-inner { grid-template-columns: 1fr; gap: 24px; text-align: center; padding: 36px 20px; }
+      .su-logo { width: min(260px, 70%); }
+    }
+
     /* === RÉSERVEZ + PIED DE PAGE : style maquette === */
     html body #contact.mq-booking {
       position: relative; isolation: isolate; text-align: center; padding: clamp(120px, 18vw, 230px) 20px clamp(150px, 20vw, 250px);
@@ -1889,6 +1930,24 @@
   </div>
 
   <!-- FLOATING BUTTON -->
+
+  <!-- STAGEUNITY -->
+  <section id="stageunity" class="su-band">
+    <div class="su-inner">
+      <a href="https://stageunity.com/jervais" target="_blank" rel="noopener" class="su-logo-link" aria-label="Page StageUnity de Jervais">
+        <img src="img/stageunity-logo.webp" alt="StageUnity" class="su-logo" width="700" height="403" loading="lazy">
+      </a>
+      <div class="su-text">
+        <p class="su-kicker">Au show, c'est toi qui choisis</p>
+        <h2 class="su-title">Demandes spéciales en direct</h2>
+        <p class="su-desc">Scanne le code QR sur la scène ou ouvre la page StageUnity de Jervais : choisis ta toune dans son répertoire, envoie ta demande et paye-lui un verre, direct de ton téléphone.</p>
+        <div class="su-ctas">
+          <a href="https://stageunity.com/jervais" target="_blank" rel="noopener" class="su-btn">Ouvrir stageunity.com/jervais <span aria-hidden="true">→</span></a>
+        </div>
+        <p class="su-musicians">Musicien? StageUnity, c'est l'app que Jervais utilise sur scène : demandes, pourboires et partitions au même endroit. <a href="https://stageunity.com" target="_blank" rel="noopener">Essaie-la gratuitement →</a></p>
+      </div>
+    </div>
+  </section>
 
   <!-- BOOKING -->
   <div id="contact" class="mq-booking">
